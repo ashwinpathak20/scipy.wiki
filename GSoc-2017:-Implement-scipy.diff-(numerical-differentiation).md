@@ -1,0 +1,93 @@
+# About Me
+I am Ashwin Pathak and currently pursuing B.Tech from International Institute of Information Technology, Hyderabad, India. I have been working on web-based development from past 2 years but lack prior open source experience. I am well versed with Python , C , C++, Ruby, and PHP. I am very keen towards web development and have always wanted to contribute to open source. I have made projects in various frameworks. I am also enthusiastic about competitive programming. 
+
+# Contact Information
+* Name : Ashwin Pathak
+* Country : India
+* School & Degree : International Institute of Information Technology, Hyderabad ([link](https://www.iiit.ac.in/))
+                    ( B.Tech in Computer Science and Engineering)
+* Email : ashwinpathak20nov1996@gmail.com , ashwin.pathak@students.iiit.ac.in
+* Phone : +91-9424481164
+
+# Contributions
+I tried to get conversant with various modules in scipy through my contributions. I contributed in : 
+* [ENH: Improved Docstring of scipy.special.hyp2f1 #7065](https://github.com/scipy/scipy/pull/7065) 
+                Fixes #6966. This PR was to improve the docstrings of hypergeometric functions in 
+                scipy.signals.
+* [DOC: improvement in scipy.interpolate.splprep #7073](https://github.com/scipy/scipy/pull/7073)
+               Fixes #6618. This PR was about adding information about zero padding in
+               scipy.interpolate.
+* [ENH: initial vectors in sparse.linalg.minres #7080](https://github.com/scipy/scipy/pull/7080)
+               Fixes #6843. This PR handled the deprecation of x0 and use input x in scipy.sparse.
+* [ENH: Handling of NotImplemented part in binary operators in sparse.compressed.py #7091](https://github.com/scipy/scipy/pull/7091)
+               Fixes #4819. This PR returned the errors which were not earlier implemented in
+               scipy.sparse.
+* [ENH: adding equitorial radius of the earth in the lists of constants #7132](https://github.com/scipy/scipy/pull/7132)
+               Fixes #4943. This PR was about adding the constant of equatorial radius in of Earth.
+ * [ENH: Linear_sum_assignments with infinite weights #7135](https://github.com/scipy/scipy/pull/7135)
+                Fixes #6900. This PR handled the errors caused when value of the inputs were
+                np.inf in scipy.optimize.
+
+# Why GSoC with scipy?
+I have always been fascinated by mathematics and have always wanted to learn it further and further. New theorems, proofs, algorithms always interests me. Though there are various organisations which involve mathematics but the fact that scipy is a library of python is the core reason for me to choose scipy for my GSoC because of my love with python language. The possible platform for research and further exploration is what I am looking forward through GSoC. I am hoping to demonstrate my work as a researcher and learning aspirant rather than just a software developer.
+
+Reasons for selecting scipy.diff as my project:
+* I am very conversant with differentiation and know the basic and proofs behind numerical differentiation.
+* Developing a fully-fledged subpackage will be very exciting and will involve quite a lot of research into various algorithms to consider before applying it to calculate the derivatives.
+
+# Overview
+This project aims at implementing numerical derivative calculation methods which are a set of core scientific numerical tools that are currently missing in SciPy. There has been discussion (and general agreement) on creating a new scipy.diff sub-package starting with the numdifftools code and some code in statsmodels ([see](https://github.com/scipy/scipy/issues/2035)).
+
+# Foundational Interpretation
+For a function `y = f(x)` its derivative is defined as ![](https://camo.githubusercontent.com/222da28d9f0615e8ca27c88e8921cf6baa63acd7/687474703a2f2f692e696d6775722e636f6d2f766d34446953412e706e67).
+The functions can be multivariate or univariate.
+
+There are broadly three methods to compute derivatives:
+* **Symbolic differentiation**:
+This method involves algorithms for manipulation of mathematical expressions. This method computes the formula for the derivatives of a function. The computations can be done by tools like [SymPy](http://www.sympy.org/en/index.html).
+
+     **Pros**: It results in fast and precise computations.
+
+     **Cons**: Many functions are not given as formula and hence, this method can be applied in such cases. This                 method also faces the difficulty in transforming the compute program into a single expression.
+
+    Hence, this method is out of scope of Scipy.
+
+* **Automatic differentiation**: This method aims at decomposing the derivative using chain rule. It can be forward accumulated or backward ([see](https://en.wikipedia.org/wiki/Automatic_differentiation)). 
+     
+     **Pros**: It allows computations in a fast and precise way. It is more robust and stable as compared to numerical differentiation.
+
+     **Cons**: It doesn't work for functions where decomposition as per the chain rule is not feasible. It is more complicated to implement and understand.
+
+* **Numerical differentiation**: It describes algorithms to estimate the derivatives.
+
+    **Pros**: It can compute derivatives of any kind of functions.
+
+    **Cons**: It is imprecise due to round-off error and cancellation.
+
+    Derivative obtained by ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/369f01ee9c2d6751176fbe6bb0869631f46db14d) contains errors due to rounding-off and cancellation of the difference if value of h is very small.([see](https://en.wikipedia.org/wiki/Numerical_differentiation))
+
+    The error obtained is of `O(h)` while if central difference method is used it can be reduced to `O(h^2)`. This method is known as finite differences. A good approximation of h can be ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/eb3da7276d0d944582a90b076d80734ba1f3b378). Another flavor of finite difference for approximation is complex step derivative approximation which use Cauchy-Rieman equation to obtain the approximate value of h as ([see](http://mdolab.engin.umich.edu/sites/default/files/Martins2003CSD.pdf))![](https://camo.githubusercontent.com/bad273b19c81051ad50b984997cfd73f3baa8d97/687474703a2f2f692e696d6775722e636f6d2f4455734b73614e2e706e67) 
+
+# Prior and Available Implementations
+* **Automatic differentiation**: It is a very popular method and is used by [Autodiff](http://www.autodiff.org/) , [Julia](http://www.juliadiff.org/). Some prior implementations in [algpoy](https://github.com/b45ch1/algopy) and [ad](https://github.com/tisimst/ad) packages are available as a basis for further implementations.
+* **Numerical differentiation**: Scipy currently includes a less-sophisticated implementation in [scipy.misc.derivative](https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.misc.derivative.html). Other available implementations are 
+
+    [Numdifftools](https://github.com/statsmodels/statsmodels/blob/master/statsmodels/tools/numdiff.py) which uses adaptive size approximation technique to calculate finite differences. Jacobian and hessian implementations are implemented. However, a trade-off between the minimization of truncation error and subtractive cancellation due to small h values are to be dealt with. 
+
+   [Statsmodels](https://github.com/statsmodels/statsmodels/blob/master/statsmodels/tools/numdiff.py) uses static complex step which are for first order derivatives of only analytic functions. This method also computes using central, forward and backward differences.
+
+   These implementations form the basis for further developments. Deciding on the type of approximation based on function, accuracy and other factors is the major component of concern.
+
+# Tasks to be accomplished
+* Familiarization with the implementations such as numdifftools and statsmodels with close comparison in order to decide the appropriate method to accept.
+* Deciding which method of computing derivatives needs to be adopted under what circumstances.
+* Defining the API such that it covers all major use cases efficiently.
+* Implementation of the defined API in order to successfully create the scipy.diff sub-package.
+* Ensuring the proper compatibility with other sub-packages. 
+* Tests writing.
+* Doc-strings writing.
+* Compute Hesse and covariance matrices and fit parameter error in scipy.optimize or other packages like statsmodels or lmfit using these methods (if time permits).
+
+
+    
+    
