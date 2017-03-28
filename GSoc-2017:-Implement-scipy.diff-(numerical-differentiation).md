@@ -1,4 +1,4 @@
-# # # About Me
+# About Me
 I am Ashwin Pathak and currently pursuing B.Tech from International Institute of Information Technology, Hyderabad, India. I have been working on web-based development from past 2 years but lack prior open source experience. I am well versed with Python , C , C++, Ruby, and PHP. I am very keen towards web development and have always wanted to contribute to open source. I have made projects in various frameworks. I am also enthusiastic about competitive programming. 
 
 # Contact Information
@@ -93,11 +93,17 @@ This method involves algorithms for manipulation of mathematical expressions. Th
    Student project approvals.
 * ### May 5 - May 30 : Community bonding period
    This period is dedicated to know about the details of project and to develop a healthy relationship with the community. This time is allocated to completely understand the project and it's approach to kick start it by May 30.
-    
+ 
+***
+ 
 * ### Week 1 : May 5 - May 12
    * Initial interaction with the mentors to discuss about weekly meeting times and methods.
    * Discussion about weekly status updates: wiki or email?.
    * Setting up of wiki/ blog/ mailing list as per the method.
    * Complete setup of scipy (if anything extra is required).
 * ### Week 2 : May 13 - May 20
-   * 
+   * Thorough research of all the various methods and algorithms to compute the derivatives.
+   * Complete analysis of all the available methods with emphasis on pros and cons.
+   * Discussion with the mentors about these methods.
+   * Reviewing and finding out the already implemented parts of derivative methods in order to check for the enhancements and adaptations.
+*  
