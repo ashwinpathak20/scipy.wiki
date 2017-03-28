@@ -106,4 +106,16 @@ This method involves algorithms for manipulation of mathematical expressions. Th
    * Complete analysis of all the available methods with emphasis on pros and cons.
    * Discussion with the mentors about these methods.
    * Reviewing and finding out the already implemented parts of derivative methods in order to check for the enhancements and adaptations.
-*  
+* ### Week 3 : May 21 - May 28
+   * Detailed design of the sub-package scipy.diff analogous to other script sub-package.
+   * Discussion with the mentors about the decisions on projects. For example : whether to incorporate automatic differentiation or not?
+   * Structuring of classes and methods for implementation.
+   * Analysis of all the possible use cases.
+   * Selection of appropriate tools.
+   * API formulation and documentation.
+* ### Week 4 (first-half) : May 29 - May 30
+   * Complete analysis of the whole design , possible threats and feasibility of the project.
+
+***
+   ## First coding period starts
+* ### Week 4 (second-half) : May 31 - June 6
